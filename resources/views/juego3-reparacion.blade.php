@@ -32,12 +32,13 @@
 
         <section class="board" id="board">
 
+            <!-- Esta es la imagen de fondo del juego. Los cofres y los huecos se colocan encima usando porcentajes en el CSS/HTML. -->
             <img class="scene" src="{{ asset('images/fondo.png') }}" alt="Taller con el motor desmontado" draggable="false">
 
-            <!-- Tinte amarillo del cofre izquierdo -->
+            <!-- Tinte para que el cofre de la izquierda se vea amarillo, ya que en la imagen original tiene otro color. -->
             <div class="chest-tint" style="left:8.4%; top:64.5%; width:18.7%; height:22.5%; background-image:url('{{ asset('images/fondo.png') }}');"></div>
 
-            <!-- COFRES -->
+            <!-- Cada cofre tiene un color. El JavaScript usa data-color para saber qué piezas puede dar. -->
             <div class="chest-slot" data-color="yellow" style="left:8.4%; width:18.7%;">
                 <button class="chest-hit" type="button" aria-label="Abrir cofre amarillo"></button>
                 <button class="chest-open" type="button">🔓 Abrir cofre</button>
@@ -58,7 +59,9 @@
                 <button class="chest-open" type="button">🔓 Abrir cofre</button>
             </div>
 
-            <!-- HUECOS DEL MOTOR -->
+            <!-- HUECOS DEL MOTOR
+                 data-color y data-shape indican qué pieza encaja en cada hueco.
+                 Las posiciones están en porcentajes para que sigan el tamaño de la imagen. -->
             <div class="drop-zone" data-color="red"    data-shape="circle" style="left:33.4%; top:18.6%; width:5.2%; height:9.3%;"></div>
             <div class="drop-zone" data-color="red"    data-shape="square" style="left:35.8%; top:42.3%; width:4.6%; height:8.2%;"></div>
 
@@ -85,7 +88,7 @@
 
     <div class="toast" id="toast"></div>
 
-    <!-- Modal de preguntas -->
+    <!-- Ventana donde aparece la pregunta del cofre y, si acertamos, la elección de pieza. -->
     <div class="modal" id="question-modal">
         <div class="modal-content">
             <h2 id="modal-title">🔐 Cofre bloqueado</h2>
@@ -104,7 +107,7 @@
         </div>
     </div>
 
-    <!-- Modal de final -->
+    <!-- Ventana que se muestra al ganar o perder un nivel. -->
     <div class="modal" id="end-modal">
         <div class="modal-content">
             <h2 id="end-title">¡Nivel completado!</h2>
